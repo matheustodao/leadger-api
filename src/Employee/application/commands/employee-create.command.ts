@@ -1,6 +1,6 @@
 import { EnumEmployeeRole } from "@employee/domain/enum/role.js";
 import { IsEmail, IsEnum, IsNotEmpty, IsString, IsStrongPassword } from 'class-validator';
-import { Command } from "@core/command.js";
+import { Command } from "@core/application/command.js";
 import { Employee } from "@employee/domain/entities/employee.js";
 import { ClassProps } from "@core/types.js";
 import { EmployeeIdentity } from "@employee/domain/entities/employee-identity.js";

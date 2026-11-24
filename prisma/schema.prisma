@@ -5,7 +5,7 @@
 
 generator client {
   provider            = "prisma-client"
-  output              = "../src/core/prisma/generated/prisma"
+  output              = "../src/core/infra/prisma/generated/prisma"
   moduleFormat        = "esm"
   importFileExtension = "js"
 }

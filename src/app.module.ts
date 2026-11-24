@@ -1,5 +1,5 @@
-import { PrismaModule } from '@core/prisma/prisma.module.js';
-import { EmployeeModule } from './employee.module.js';
+import { PrismaModule } from '@core/infra/prisma/prisma.module.js';
+import { EmployeeModule } from './Employee/employee.module.js';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 

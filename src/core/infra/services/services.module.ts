@@ -1,6 +1,6 @@
 import { Module } from "@nestjs/common";
-import { PasswordHasher } from "./Hasher/password-hasher.abstract.js";
 import { BcryptPasswordHasher } from "./Hasher/bcrypt-password-hasher.service.js";
+import { PasswordHasher } from "@core/domain/services/password-hasher.abstract.js";
 
 @Module({
   providers: [

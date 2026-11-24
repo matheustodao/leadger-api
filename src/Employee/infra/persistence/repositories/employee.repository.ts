@@ -1,4 +1,4 @@
-import { PrismaService } from "@core/prisma/prisma.service.js";
+import { PrismaService } from "@core/infra/prisma/prisma.service.js";
 import { Injectable } from "@nestjs/common";
 import { Employee } from "@employee/domain/entities/employee.js";
 import { EmployeeMapper } from "@employee/infra/mappers/employee.mapper.js";
@@ -6,7 +6,7 @@ import { EmployeeRepository } from "@employee/domain/repositories/employee.repos
 import { EmployeeIdentity } from "@employee/domain/entities/employee-identity.js";
 import { EmployeeIdentityMapper } from "@employee/infra/mappers/employee-identity.mapper.js";
 import { IEmployeeWithIdentity } from "@employee/domain/read-models/employee-with-identity.js";
-import { Prisma } from "@core/prisma/generated/prisma/client.js";
+import { Prisma } from "@core/infra/prisma/generated/prisma/client.js";
 
 @Injectable()
 export class EmployeeRepositoryImpl implements EmployeeRepository {

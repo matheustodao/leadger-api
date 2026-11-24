@@ -1,4 +1,4 @@
-import { UUID } from "@core/value-objects/uuid.js"
+import { UUID } from "@core/domain/value-objects/uuid.js"
 import { EmployeeRole, type EnumEmployeeRoleType } from "@employee/domain/value-objects/employee-role.js"
 
 interface EmployeeProps {

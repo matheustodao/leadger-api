@@ -4,7 +4,7 @@ import { EmployeeRepositoryImpl } from '@employee/infra/persistence/repositories
 import { EmployeeRepository } from '@employee/domain/repositories/employee.repository.js';
 import { CreateEmployeeUseCase } from '@employee/application/usecases/create-employee.js';
 import { ListEmployeesUseCase } from '@employee/application/usecases/list-employees.js';
-import { ServicesModule } from '@core/services/services.module.js';
+import { ServicesModule } from '@core/infra/services/services.module.js';
 
 @Module({
   imports: [ServicesModule],

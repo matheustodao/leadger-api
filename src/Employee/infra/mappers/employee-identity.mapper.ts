@@ -1,4 +1,4 @@
-import { EmployeeIdentity as EmployeeIdentityPrisma } from "@core/prisma/generated/prisma/client.js";
+import { EmployeeIdentity as EmployeeIdentityPrisma } from "@core/infra/prisma/generated/prisma/client.js";
 import { EmployeeIdentity } from "@employee/domain/entities/employee-identity.js";
 
 export class EmployeeIdentityMapper {

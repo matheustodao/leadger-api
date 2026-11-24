@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { CreateEmployeeCommand, CreateEmployeeCommandProps } from "../commands/employee-create.command.js";
 import { EmployeeRepository } from "@employee/domain/repositories/employee.repository.js";
-import { PasswordHasher } from "@core/services/Hasher/password-hasher.abstract.js";
+import { PasswordHasher } from "@core/domain/services/password-hasher.abstract.js";
 
 @Injectable()
 export class CreateEmployeeUseCase {

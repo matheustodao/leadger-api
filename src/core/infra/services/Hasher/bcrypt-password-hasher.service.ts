@@ -1,6 +1,6 @@
+import { PasswordHasher } from "@core/domain/services/password-hasher.abstract.js";
 import { Injectable } from "@nestjs/common";
 import bcrypt from "bcrypt";
-import { PasswordHasher } from "./password-hasher.abstract.js";
 
 @Injectable()
 export class BcryptPasswordHasher implements PasswordHasher {
