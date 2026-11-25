@@ -37,3 +37,12 @@ model EmployeeIdentity {
 
   @@map("employee_identity")
 }
+
+model Customer {
+  id        String   @id @unique @default(uuid())
+  name      String
+  cpf       String   @unique
+  phone     String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(4)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(4)
+}
