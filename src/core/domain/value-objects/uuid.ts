@@ -1,4 +1,5 @@
 import { version, v7, validate } from 'uuid'
+import { InvalidUUIDError } from '../errors/invalid-uuid.error.js'
 
 export class UUID {
   private constructor(private value: string) {}
@@ -11,7 +12,7 @@ export class UUID {
     const isValid = validate(id)
 
     if (!isValid) {
-      throw new Error('Invalid uuid')
+      throw InvalidUUIDError.raise(id)
     }
   }
 
