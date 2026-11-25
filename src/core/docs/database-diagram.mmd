@@ -1,0 +1,92 @@
+erDiagram
+    Employee ||--|| EmployeeIdentity : "has login"
+    Customer ||--|| CustomerBalance : "has"
+    CustomerBalance ||--o{ CustomerPocket : "contains"
+    Customer ||--o{ CustomerFeeOverride : "has"
+    PaymentMethodFee ||--o{ CustomerFeeOverride : "overridden by"
+    Customer ||--o{ CustomerTransaction : "makes"
+    PaymentMethodFee |o--o{ CustomerTransaction : "applies"
+    CustomerTransaction |o--o{ CustomerTransaction : "related to"
+    CustomerTransaction ||--o{ TransactionAuditLog : "audited by"
+    Employee ||--o{ TransactionAuditLog : "performs"
+
+    Employee {
+        uuid id PK
+        string name
+        EmployeeRole role "WITHDRAWAL, DEPOSIT, ADMIN"
+        boolean is_active
+    }
+
+    EmployeeIdentity {
+        uuid id PK
+        uuid employee_id FK, UK
+        string email UK
+        string password_hash
+    }
+
+    Customer {
+        uuid id PK
+        string name
+        string cpf UK
+        string phone
+        timestamp created_at
+    }
+
+    CustomerBalance {
+        uuid id PK
+        uuid customer_id FK, UK
+        bigint balance_in_cents
+        timestamp updated_at
+    }
+
+    CustomerPocket {
+        uuid id PK
+        uuid customer_balance_id FK
+        string name
+        string description
+        bigint amount_in_cents
+        boolean is_locked
+    }
+
+    CompanyPocket {
+        uuid id PK
+        string name
+        CompanyPocketKind kind "OPERATING, FEES_REVENUE, INVESTMENT"
+        bigint amount_in_cents
+    }
+
+    PaymentMethodFee {
+        uuid id PK
+        PaymentMethod method UK "PIX, TED, CASH, INTERNAL_TRANSFER"
+        int fee_basis_points
+        bigint bank_cost_in_cents
+    }
+
+    CustomerFeeOverride {
+        uuid id PK
+        uuid customer_id FK
+        uuid payment_method_fee_id FK
+        int fee_basis_points
+    }
+
+    CustomerTransaction {
+        uuid id PK
+        uuid customer_id FK
+        uuid payment_method_fee_id FK
+        uuid related_transaction_id FK
+        TransactionKind kind "DEPOSIT, WITHDRAWAL, FEE, TRANSFER, REVERSAL"
+        TransactionDirection direction "IN, OUT"
+        TransactionStatus status "PENDING, PENDING_APPROVAL, CONFIRMED, REJECTED, CANCELED"
+        bigint amount_in_cents
+        bigint bank_cost_in_cents
+        string idempotency_key UK
+        timestamp created_at
+    }
+
+    TransactionAuditLog {
+        uuid id PK
+        uuid customer_transaction_id FK
+        uuid employee_id FK
+        AuditAction action "CREATED, CONFIRMED, APPROVED, REJECTED, REVERSED"
+        timestamp created_at
+    }
